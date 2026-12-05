@@ -1,0 +1,1607 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Abel's blog (abellee) from Coconut Island. Notes and verses."><title>Nvidia 4070Ti cuda report — Abel&#39;s Blog</title><link rel="canonical" href="https://www.abellee.cn/posts/nvidia_4070ti_cuda_report/"><link rel="alternate" hreflang="zh-CN" href="https://www.abellee.cn/posts/nvidia_4070ti_cuda_report/"><link rel="alternate" hreflang="en" href="https://www.abellee.cn/en/posts/nvidia_4070ti_cuda_report/"><meta name="author" content="Abel"><link rel="icon" type="image/png" href="/art/palm.png"><link rel="alternate" type="application/rss+xml" title="Abel's Blog" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Abel's Blog (abellee) · Coconut Island"><meta property="og:title" content="Nvidia 4070Ti cuda report — Abel's Blog"><meta property="og:description" content="Abel's blog (abellee) from Coconut Island. Notes and verses."><meta property="og:url" content="https://www.abellee.cn/posts/nvidia_4070ti_cuda_report/"><meta name="twitter:card" content="summary"><link rel="sitemap" href="/sitemap-index.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Nunito:wght@400..700&family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@300..600&display=swap"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.C5ME9JiI.js"></script><link rel="stylesheet" href="/_astro/Base.ZEjt4nrF.css"><style>.back{left:max(1rem, env(safe-area-inset-left));bottom:max(1.2rem, env(safe-area-inset-bottom));z-index:40;color:#fff;font-family:var(--sans);transition:transform .2s var(--ease), box-shadow .2s var(--ease);-webkit-tap-highlight-color:transparent;background:#f1965b;border-radius:999px;align-items:center;gap:.5rem;padding:.7rem 1.1rem .7rem .9rem;font-size:.95rem;font-weight:700;line-height:1;display:inline-flex;position:fixed;box-shadow:0 3px #c8662e,0 8px 18px #0000002e}.back:hover{transform:translateY(-2px)}.back:active{transform:translateY(2px);box-shadow:0 1px #c8662e,0 4px 10px #0000002e}@media (width>=900px){.back{left:var(--m);bottom:2rem}}
+.toc[hidden],.toc-fab[hidden]{display:none!important}.toc{z-index:45;background:#fff8e7;border:2px dashed #e3d6b4;border-radius:12px;width:min(20rem,100vw - 2rem);max-height:55vh;padding:1rem 1.1rem;font-size:.92rem;line-height:1.5;display:none;position:fixed;bottom:4.6rem;right:1rem;overflow:auto;box-shadow:0 8px 24px #0000001f}.toc.open{display:block}.toc-title{font-family:var(--hand,inherit);color:#1f7fa0;margin-bottom:.5rem;font-size:1.3rem;font-weight:700}.toc ol{margin:0;padding:0;list-style:none}.toc li{margin:.15rem 0}.toc li.sub{padding-left:1rem;font-size:.86rem}.toc a{color:#6f8794;border-left:2px solid #0000;border-radius:0 6px 6px 0;padding:.3rem .5rem;display:block}.toc a:hover{color:#e8704f}.toc a.on{color:#2f4a5a;background:#f1965b1f;border-left-color:#f1965b;font-weight:700}.toc-fab{right:max(1rem, env(safe-area-inset-right));bottom:max(1.2rem, env(safe-area-inset-bottom));z-index:46;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;background:#f1965b;border:0;border-radius:999px;padding:.7rem 1.1rem;font-size:.95rem;font-weight:700;line-height:1;position:fixed;box-shadow:0 3px #c8662e,0 8px 18px #0000002e}.toc-fab:active{transform:translateY(2px);box-shadow:0 1px #c8662e}@media (width>=1280px){.toc{width:15rem;max-height:70vh;box-shadow:none;background:0 0;border:0;padding:0;display:block;top:7rem;bottom:auto;right:2rem}.toc-fab{display:none!important}}
+</style><script type="module" src="/_astro/page.CZpLv-iH.js"></script><style>[data-astro-transition-scope="astro-o6l66gzi-1"] { view-transition-name: t-nvidia__4070ti__cuda__report; }@layer astro { ::view-transition-old(t-nvidia__4070ti__cuda__report) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(t-nvidia__4070ti__cuda__report) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(t-nvidia__4070ti__cuda__report) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(t-nvidia__4070ti__cuda__report) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-o6l66gzi-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-o6l66gzi-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-o6l66gzi-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-o6l66gzi-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-o6l66gzi-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-o6l66gzi-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-o6l66gzi-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-o6l66gzi-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><header data-astro-transition-persist="astro-gyrtbwwo-2" class="site-head"><a href="/" class="mark">Abel</a><nav class="nav"><a href="/#notes">Notes</a><a href="/#verses">Verses</a><button type="button" class="search-btn" data-search-open aria-label="搜索"><svg viewBox="0 0 10 10" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v3H0zM7 2h1v3H7zM1 5h1v1H1zM6 5h1v1H6zM2 6h4v1H2zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8zM9 9h1v1H9z" fill="currentColor"></path></svg></button><div class="search-pop" data-search-pop hidden data-dev="搜索仅在正式构建后可用（npm run build）" data-count="共 {n} 条结果" data-none="没有找到相关内容"><div class="search-box"><input type="search" data-search-input placeholder="请输入关键词" autocomplete="off" enterkeyhint="search"><ul class="search-res" data-search-res></ul><p class="search-tip" data-search-tip></p></div></div><script type="module">var e=null,t;async function n(){return e||(e=await import(`/pagefind/pagefind.js`),await e.init(),e)}function r(){let e=document.querySelector(`[data-search-open]`),r=document.querySelector(`[data-search-pop]`),i=document.querySelector(`[data-search-input]`),a=document.querySelector(`[data-search-res]`),o=document.querySelector(`[data-search-tip]`),s=r?r.dataset:{},c=s.dev||``,l=s.count||`{n}`,u=s.none||``;if(!e||!r||!i||!a||!o||e.__bound)return;e.__bound=!0;let d=()=>{r.hidden=!0},f=()=>{r.hidden=!1,i.focus(),n().catch(()=>{o.textContent=c})};e.addEventListener(`click`,f);let p=(e,t)=>{if(matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;let n=[`#7A4B2A`,`#A06A3E`,`#4F2F18`,`#F1965B`,`#6FC3D9`,`#FFF8E7`];for(let r=0;r<14;r++){let i=document.createElement(`i`),a=4+Math.floor(Math.random()*3)*2;i.style.cssText=`position:fixed;left:`+e+`px;top:`+t+`px;width:`+a+`px;height:`+a+`px;background:`+n[r%n.length]+`;z-index:90;pointer-events:none;image-rendering:pixelated`,document.body.append(i);let o=Math.random()*Math.PI*2,s=40+Math.random()*60,c=Math.cos(o)*s,l=Math.sin(o)*s;i.animate([{transform:`translate(0,0)`,opacity:1},{transform:`translate(`+c+`px,`+(l-20)+`px)`,opacity:1,offset:.6},{transform:`translate(`+c+`px,`+(l+30)+`px)`,opacity:0}],{duration:650,easing:`steps(8)`}).onfinish=()=>i.remove()}};r.addEventListener(`pointerdown`,e=>{e.target===r&&(p(e.clientX,e.clientY),d())}),addEventListener(`keydown`,e=>{e.key===`Escape`&&d(),(e.key===`k`||e.key===`K`)&&(e.ctrlKey||e.metaKey)&&(e.preventDefault(),f())}),a.addEventListener(`click`,d);let m=async()=>{let e=i.value.trim();if(a.innerHTML=``,!e)o.textContent=``;else try{let t=await(await n()).search(e),r=await Promise.all(t.results.slice(0,8).map(e=>e.data()));o.textContent=r.length?l.replace(`{n}`,String(t.results.length)):u,r.forEach(e=>{let t=document.createElement(`li`),n=document.createElement(`a`);n.href=e.url;let r=document.createElement(`div`);r.className=`st`,r.textContent=e.meta&&e.meta.title||e.url;let i=document.createElement(`div`);i.className=`ss`,i.innerHTML=e.excerpt,n.append(r,i),t.append(n),a.append(t)})}catch{o.textContent=c}};i.addEventListener(`input`,()=>{clearTimeout(t),t=window.setTimeout(m,150)}),i.addEventListener(`keydown`,e=>{e.key===`Enter`&&(e.preventDefault(),clearTimeout(t),m(),i.blur())})}document.addEventListener(`astro:page-load`,r);</script><div class="lang" data-lang><button type="button" class="lang-btn" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-label="Language"><span class="lang-code">简</span><svg viewBox="0 0 8 5" width="10" height="6" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h8v1H7v1H6v1H5v1H3V3H2V2H1V1H0z" fill="currentColor"></path></svg></button><ul class="lang-menu" data-lang-menu hidden><li><a href="/posts/nvidia_4070ti_cuda_report/" data-astro-reload class="on" hreflang="zh-CN">简体中文</a></li><li><a href="/en/posts/nvidia_4070ti_cuda_report/" data-astro-reload class hreflang="en">English</a></li></ul></div><a href="/play" class="play-link" aria-label="玩一把"><span class="play-tip" aria-hidden="true">玩一把</span><svg viewBox="0 0 10 10" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h6v1H2zM1 1h8v1H1zM0 2h10v6H0zM1 8h8v1H1zM2 9h6v1H2z" fill="#7A4B2A"></path><path d="M6 4h3v3H6z" fill="#4F2F18"></path><path d="M2 2h2v2H2z" fill="#A06A3E"></path></svg></a></nav></header><div class="route-bar" data-route-bar aria-hidden="true"></div><main><div class="progress" data-progress></div><a class="back" href="/#notes" data-back aria-label="返回"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path d="M10 2h2v2h-2zM8 4h2v2H8zM6 6h2v2H6zM4 8h2v2H4zM6 10h2v2H6zM8 12h2v2h-2zM10 14h2v2h-2z" transform="translate(0 -1)" fill="currentColor"></path></svg><span>返回</span></a><script type="module">function e(){let e=document.querySelector(`[data-back]`);e&&e.addEventListener(`click`,e=>{let t=!1;try{t=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch{}t&&history.length>1&&(e.preventDefault(),history.back())})}document.addEventListener(`astro:page-load`,e);</script><nav class="toc" data-toc hidden aria-label="目录"><div class="toc-title">目录</div><ol data-toc-list></ol></nav><button type="button" class="toc-fab" data-toc-fab hidden aria-label="打开目录">目录</button><script type="module">var e=null;function t(){let t=document.querySelector(`[data-toc]`),n=document.querySelector(`[data-toc-fab]`),r=document.querySelector(`[data-toc-list]`);if(!t||!n||!r)return;e?.disconnect(),r.innerHTML=``;let i=[...document.querySelectorAll(`.prose h2, .prose h3`)];if(i.length<2){t.hidden=!0,n.hidden=!0;return}let a=new Map;i.forEach((e,n)=>{e.id||=`h-`+n;let i=document.createElement(`li`);e.tagName===`H3`&&(i.className=`sub`);let o=document.createElement(`a`);o.href=`#`+e.id,o.textContent=e.textContent||``,o.addEventListener(`click`,n=>{n.preventDefault(),e.scrollIntoView({behavior:`smooth`,block:`start`}),t.classList.remove(`open`)}),i.appendChild(o),r.appendChild(i),a.set(e.id,o)}),t.hidden=!1,n.hidden=!1,e=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(a.forEach(e=>e.classList.remove(`on`)),a.get(e.target.id)?.classList.add(`on`))})},{rootMargin:`0px 0px -75% 0px`}),i.forEach(t=>e.observe(t))}function n(){let e=document.querySelector(`[data-toc]`),n=document.querySelector(`[data-toc-fab]`);e&&n&&(n.addEventListener(`click`,()=>e.classList.toggle(`open`)),t())}document.addEventListener(`astro:page-load`,n),document.addEventListener(`toc:rebuild`,t);</script><article class="post" data-pagefind-body data-pagefind-meta="kind:notes"><div class="post-meta">2023-11-04</div><h1 data-astro-transition-scope="astro-o6l66gzi-1">Nvidia 4070Ti cuda report</h1><div class="prose"><h2 id="asyncapi">asyncAPI</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./asyncAPI] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA device [NVIDIA GeForce RTX 4070 Ti]</span></span>
+<span class="line"><span>time spent executing by the GPU: 5.63</span></span>
+<span class="line"><span>time spent by CPU in CUDA calls: 2.81</span></span>
+<span class="line"><span>CPU executed 48686 iterations while waiting for GPU to finish</span></span></code></pre>
+<h2 id="bandwidthtest">bandwidthTest</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[CUDA Bandwidth Test] - Starting...</span></span>
+<span class="line"><span>Running on...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> Device 0: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span> Quick Mode</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> Host to Device Bandwidth, 1 Device(s)</span></span>
+<span class="line"><span> PINNED Memory Transfers</span></span>
+<span class="line"><span>   Transfer Size (Bytes)	Bandwidth(GB/s)</span></span>
+<span class="line"><span>   32000000			24.0</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> Device to Host Bandwidth, 1 Device(s)</span></span>
+<span class="line"><span> PINNED Memory Transfers</span></span>
+<span class="line"><span>   Transfer Size (Bytes)	Bandwidth(GB/s)</span></span>
+<span class="line"><span>   32000000			26.3</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> Device to Device Bandwidth, 1 Device(s)</span></span>
+<span class="line"><span> PINNED Memory Transfers</span></span>
+<span class="line"><span>   Transfer Size (Bytes)	Bandwidth(GB/s)</span></span>
+<span class="line"><span>   32000000			457.7</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Result = PASS</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="batchcublas">batchCUBLAS</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>batchCUBLAS Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> ==== Running single kernels ==== </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing sgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0xbf800000, -1) beta= (0x40000000, 2)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00437307 sec  GFLOPS=0.95912</span></span>
+<span class="line"><span>@@@@ sgemm test OK</span></span>
+<span class="line"><span>Testing dgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0x0000000000000000, 0) beta= (0x0000000000000000, 0)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00002599 sec  GFLOPS=161.396</span></span>
+<span class="line"><span>@@@@ dgemm test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> ==== Running N=10 without streams ==== </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing sgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0xbf800000, -1) beta= (0x00000000, 0)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00005698 sec  GFLOPS=736.075</span></span>
+<span class="line"><span>@@@@ sgemm test OK</span></span>
+<span class="line"><span>Testing dgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0xbff0000000000000, -1) beta= (0x0000000000000000, 0)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00040507 sec  GFLOPS=103.544</span></span>
+<span class="line"><span>@@@@ dgemm test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> ==== Running N=10 with streams ==== </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing sgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0x40000000, 2) beta= (0x40000000, 2)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00006294 sec  GFLOPS=666.371</span></span>
+<span class="line"><span>@@@@ sgemm test OK</span></span>
+<span class="line"><span>Testing dgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0xbff0000000000000, -1) beta= (0x0000000000000000, 0)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00009298 sec  GFLOPS=451.082</span></span>
+<span class="line"><span>@@@@ dgemm test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> ==== Running N=10 batched ==== </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing sgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0x3f800000, 1) beta= (0xbf800000, -1)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00007200 sec  GFLOPS=582.523</span></span>
+<span class="line"><span>@@@@ sgemm test OK</span></span>
+<span class="line"><span>Testing dgemm</span></span>
+<span class="line"><span>#### args: ta=0 tb=0 m=128 n=128 k=128  alpha = (0xbff0000000000000, -1) beta= (0x4000000000000000, 2)</span></span>
+<span class="line"><span>#### args: lda=128 ldb=128 ldc=128</span></span>
+<span class="line"><span>^^^^ elapsed = 0.00043511 sec  GFLOPS=96.3955</span></span>
+<span class="line"><span>@@@@ dgemm test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test Summary</span></span>
+<span class="line"><span>0 error(s)</span></span></code></pre>
+<h2 id="bf16tensorcoregemm">bf16TensorCoreGemm</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Initializing...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>M: 8192 (16 x 512)</span></span>
+<span class="line"><span>N: 8192 (16 x 512)</span></span>
+<span class="line"><span>K: 8192 (16 x 512)</span></span>
+<span class="line"><span>Preparing data for GPU...</span></span>
+<span class="line"><span>Required shared memory size: 72 Kb</span></span>
+<span class="line"><span>Computing using high performance kernel = 0 - compute_bf16gemm_async_copy</span></span>
+<span class="line"><span>Time: 20.165665 ms</span></span>
+<span class="line"><span>TFLOPS: 54.52</span></span></code></pre>
+<h2 id="binarypartitioncg">binaryPartitionCG</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Launching 120 blocks with 768 threads...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Array size = 102400 Num of Odds = 50945 Sum of Odds = 1272565 Sum of Evens 1233938</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>...Done.</span></span></code></pre>
+<h2 id="binomialoptions">binomialOptions</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./binomialOptions] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Generating input data...</span></span>
+<span class="line"><span>Running GPU binomial tree...</span></span>
+<span class="line"><span>Options count            : 1024     </span></span>
+<span class="line"><span>Time steps               : 2048     </span></span>
+<span class="line"><span>binomialOptionsGPU() time: 0.640000 msec</span></span>
+<span class="line"><span>Options per second       : 1600000.035763     </span></span>
+<span class="line"><span>Running CPU binomial tree...</span></span>
+<span class="line"><span>Comparing the results...</span></span>
+<span class="line"><span>GPU binomial vs. Black-Scholes</span></span>
+<span class="line"><span>L1 norm: 2.220214E-04</span></span>
+<span class="line"><span>CPU binomial vs. Black-Scholes</span></span>
+<span class="line"><span>L1 norm: 2.220922E-04</span></span>
+<span class="line"><span>CPU binomial vs. GPU binomial</span></span>
+<span class="line"><span>L1 norm: 7.997008E-07</span></span>
+<span class="line"><span>Shutting down...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="binomialoptions_nvrtc">binomialOptions_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./binomialOptions_nvrtc] - Starting...</span></span>
+<span class="line"><span>Generating input data...</span></span>
+<span class="line"><span>Running GPU binomial tree...</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>Options count            : 1024     </span></span>
+<span class="line"><span>Time steps               : 2048     </span></span>
+<span class="line"><span>binomialOptionsGPU() time: 142.667007 msec</span></span>
+<span class="line"><span>Options per second       : 7177.552949     </span></span>
+<span class="line"><span>Running CPU binomial tree...</span></span>
+<span class="line"><span>Comparing the results...</span></span>
+<span class="line"><span>GPU binomial vs. Black-Scholes</span></span>
+<span class="line"><span>L1 norm: 2.216577E-04</span></span>
+<span class="line"><span>CPU binomial vs. Black-Scholes</span></span>
+<span class="line"><span>L1 norm: 9.435265E-05</span></span>
+<span class="line"><span>CPU binomial vs. GPU binomial</span></span>
+<span class="line"><span>L1 norm: 1.513570E-04</span></span>
+<span class="line"><span>Shutting down...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="blackscholes">BlackScholes</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./BlackScholes] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Initializing data...</span></span>
+<span class="line"><span>...allocating CPU memory for options.</span></span>
+<span class="line"><span>...allocating GPU memory for options.</span></span>
+<span class="line"><span>...generating input data in CPU mem.</span></span>
+<span class="line"><span>...copying input data to GPU mem.</span></span>
+<span class="line"><span>Data init done.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Executing Black-Scholes GPU kernel (512 iterations)...</span></span>
+<span class="line"><span>Options count             : 8000000     </span></span>
+<span class="line"><span>BlackScholesGPU() time    : 0.180459 msec</span></span>
+<span class="line"><span>Effective memory bandwidth: 443.314048 GB/s</span></span>
+<span class="line"><span>Gigaoptions per second    : 44.331405     </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>BlackScholes, Throughput = 44.3314 GOptions/s, Time = 0.00018 s, Size = 8000000 options, NumDevsUsed = 1, Workgroup = 128</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reading back GPU results...</span></span>
+<span class="line"><span>Checking the results...</span></span>
+<span class="line"><span>...running CPU calculations.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Comparing the results...</span></span>
+<span class="line"><span>L1 norm: 1.741792E-07</span></span>
+<span class="line"><span>Max absolute error: 1.192093E-05</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shutting down...</span></span>
+<span class="line"><span>...releasing GPU memory.</span></span>
+<span class="line"><span>...releasing CPU memory.</span></span>
+<span class="line"><span>Shutdown done.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[BlackScholes] - Test Summary</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="blackscholes_nvrtc">BlackScholes_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./BlackScholes_nvrtc] - Starting...</span></span>
+<span class="line"><span>Initializing data...</span></span>
+<span class="line"><span>...allocating CPU memory for options.</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>...allocating GPU memory for options.</span></span>
+<span class="line"><span>...generating input data in CPU mem.</span></span>
+<span class="line"><span>...copying input data to GPU mem.</span></span>
+<span class="line"><span>Data init done.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Executing Black-Scholes GPU kernel (512 iterations)...</span></span>
+<span class="line"><span>Options count             : 8000000     </span></span>
+<span class="line"><span>BlackScholesGPU() time    : 0.180770 msec</span></span>
+<span class="line"><span>Effective memory bandwidth: 442.552452 GB/s</span></span>
+<span class="line"><span>Gigaoptions per second    : 44.255245     </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>BlackScholes, Throughput = 44.2552 GOptions/s, Time = 0.00018 s, Size = 8000000 options, NumDevsUsed = 1, Workgroup = 128</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reading back GPU results...</span></span>
+<span class="line"><span>Checking the results...</span></span>
+<span class="line"><span>...running CPU calculations.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Comparing the results...</span></span>
+<span class="line"><span>L1 norm: 1.741792E-07</span></span>
+<span class="line"><span>Max absolute error: 1.192093E-05</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shutting down...</span></span>
+<span class="line"><span>...releasing GPU memory.</span></span>
+<span class="line"><span>...releasing CPU memory.</span></span>
+<span class="line"><span>Shutdown done.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[./BlackScholes_nvrtc] - Test Summary</span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="c11_cuda">c++11_cuda</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Read 3223503 byte corpus from ../../../../Samples/0_Introduction/c++11_cuda/warandpeace.txt</span></span>
+<span class="line"><span>counted 107310 instances of 'x', 'y', 'z', or 'w' in "../../../../Samples/0_Introduction/c++11_cuda/warandpeace.txt"</span></span></code></pre>
+<h2 id="cdpadvancedquicksort">cdpAdvancedQuicksort</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU device NVIDIA GeForce RTX 4070 Ti has compute capabilities (SM 8.9)</span></span>
+<span class="line"><span>Running qsort on 1000000 elements with seed 0, on NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>    cdpAdvancedQuicksort PASSED</span></span>
+<span class="line"><span>Sorted 1000000 elems in 5.871 ms (170.341 Melems/sec)</span></span></code></pre>
+<h2 id="cdpbeziertessellation">cdpBezierTessellation</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Running on GPU 0 (NVIDIA GeForce RTX 4070 Ti)</span></span>
+<span class="line"><span>Computing Bezier Lines (CUDA Dynamic Parallelism Version) ... Done!</span></span></code></pre>
+<h2 id="cdpquadtree">cdpQuadtree</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU device NVIDIA GeForce RTX 4070 Ti has compute capabilities (SM 8.9)</span></span>
+<span class="line"><span>Launching CDP kernel to build the quadtree</span></span>
+<span class="line"><span>Results: OK</span></span></code></pre>
+<h2 id="cdpsimpleprint">cdpSimplePrint</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>starting Simple Print (CUDA Dynamic Parallelism)</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>***************************************************************************</span></span>
+<span class="line"><span>The CPU launches 2 blocks of 2 threads each. On the device each thread will</span></span>
+<span class="line"><span>launch 2 blocks of 2 threads each. The GPU we will do that recursively</span></span>
+<span class="line"><span>until it reaches max_depth=2</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>In total 2+8=10 blocks are launched!!! (8 from the GPU)</span></span>
+<span class="line"><span>***************************************************************************</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Launching cdp_kernel() with CUDA Dynamic Parallelism:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>BLOCK 0 launched by the host</span></span>
+<span class="line"><span>BLOCK 1 launched by the host</span></span>
+<span class="line"><span>|  BLOCK 2 launched by thread 0 of block 0</span></span>
+<span class="line"><span>|  BLOCK 4 launched by thread 0 of block 1</span></span>
+<span class="line"><span>|  BLOCK 3 launched by thread 0 of block 0</span></span>
+<span class="line"><span>|  BLOCK 5 launched by thread 0 of block 1</span></span>
+<span class="line"><span>|  BLOCK 6 launched by thread 1 of block 0</span></span>
+<span class="line"><span>|  BLOCK 7 launched by thread 1 of block 0</span></span>
+<span class="line"><span>|  BLOCK 8 launched by thread 1 of block 1</span></span>
+<span class="line"><span>|  BLOCK 9 launched by thread 1 of block 1</span></span></code></pre>
+<h2 id="cdpsimplequicksort">cdpSimpleQuicksort</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Initializing data:</span></span>
+<span class="line"><span>Running quicksort on 128 elements</span></span>
+<span class="line"><span>Launching kernel on the GPU</span></span>
+<span class="line"><span>Validating results: OK</span></span></code></pre>
+<h2 id="clock">clock</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>CUDA Clock sample</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Average clocks/block = 2276.953125</span></span></code></pre>
+<h2 id="clock_nvrtc">clock_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>CUDA Clock sample</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>Average clocks/block = 2316.890625</span></span></code></pre>
+<h2 id="concurrentkernels">concurrentKernels</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./concurrentKernels] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; Detected Compute SM 8.9 hardware with 60 multi-processors</span></span>
+<span class="line"><span>Expected time for serial execution of 8 kernels = 0.080s</span></span>
+<span class="line"><span>Expected time for concurrent execution of 8 kernels = 0.010s</span></span>
+<span class="line"><span>Measured time for sample = 0.010s</span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="conjugategradientmultidevicecg">conjugateGradientMultiDeviceCG</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Starting [conjugateGradientMultiDeviceCG]...</span></span>
+<span class="line"><span>GPU Device 0: "NVIDIA GeForce RTX 4070 Ti" with compute capability 8.9</span></span>
+<span class="line"><span>No two or more GPUs with same architecture capable of concurrentManagedAccess found. </span></span>
+<span class="line"><span>Waiving the sample</span></span></code></pre>
+<h2 id="convolutionfft2d">convolutionFFT2D</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./convolutionFFT2D] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing built-in R2C / C2R FFT-based convolution</span></span>
+<span class="line"><span>...allocating memory</span></span>
+<span class="line"><span>...generating random input data</span></span>
+<span class="line"><span>...creating R2C &amp; C2R FFT plans for 2048 x 2048</span></span>
+<span class="line"><span>...uploading to GPU and padding convolution kernel and input data</span></span>
+<span class="line"><span>...transforming convolution kernel</span></span>
+<span class="line"><span>...running GPU FFT convolution: 20100.502416 MPix/s (0.199000 ms)</span></span>
+<span class="line"><span>...reading back GPU convolution results</span></span>
+<span class="line"><span>...running reference CPU convolution</span></span>
+<span class="line"><span>...comparing the results: rel L2 = 9.395370E-08 (max delta = 1.208283E-06)</span></span>
+<span class="line"><span>L2norm Error OK</span></span>
+<span class="line"><span>...shutting down</span></span>
+<span class="line"><span>Testing custom R2C / C2R FFT-based convolution</span></span>
+<span class="line"><span>...allocating memory</span></span>
+<span class="line"><span>...generating random input data</span></span>
+<span class="line"><span>...creating C2C FFT plan for 2048 x 1024</span></span>
+<span class="line"><span>...uploading to GPU and padding convolution kernel and input data</span></span>
+<span class="line"><span>...transforming convolution kernel</span></span>
+<span class="line"><span>...running GPU FFT convolution: 14760.147718 MPix/s (0.271000 ms)</span></span>
+<span class="line"><span>...reading back GPU FFT results</span></span>
+<span class="line"><span>...running reference CPU convolution</span></span>
+<span class="line"><span>...comparing the results: rel L2 = 1.067915E-07 (max delta = 9.817303E-07)</span></span>
+<span class="line"><span>L2norm Error OK</span></span>
+<span class="line"><span>...shutting down</span></span>
+<span class="line"><span>Testing updated custom R2C / C2R FFT-based convolution</span></span>
+<span class="line"><span>...allocating memory</span></span>
+<span class="line"><span>...generating random input data</span></span>
+<span class="line"><span>...creating C2C FFT plan for 2048 x 1024</span></span>
+<span class="line"><span>...uploading to GPU and padding convolution kernel and input data</span></span>
+<span class="line"><span>...transforming convolution kernel</span></span>
+<span class="line"><span>...running GPU FFT convolution: 25477.706155 MPix/s (0.157000 ms)</span></span>
+<span class="line"><span>...reading back GPU FFT results</span></span>
+<span class="line"><span>...running reference CPU convolution</span></span>
+<span class="line"><span>...comparing the results: rel L2 = 1.065127E-07 (max delta = 9.817303E-07)</span></span>
+<span class="line"><span>L2norm Error OK</span></span>
+<span class="line"><span>...shutting down</span></span>
+<span class="line"><span>Test Summary: 0 errors</span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="cppintegration">cppIntegration</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Hello World.</span></span>
+<span class="line"><span>Hello World.</span></span></code></pre>
+<h2 id="cppoverload">cppOverload</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>C++ Function Overloading starting...</span></span>
+<span class="line"><span>Device Count: 1</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shared Size:   1024</span></span>
+<span class="line"><span>Constant Size: 0</span></span>
+<span class="line"><span>Local Size:    0</span></span>
+<span class="line"><span>Max Threads Per Block: 1024</span></span>
+<span class="line"><span>Number of Registers: 12</span></span>
+<span class="line"><span>PTX Version: 89</span></span>
+<span class="line"><span>Binary Version: 89</span></span>
+<span class="line"><span>simple_kernel(const int *pIn, int *pOut, int a) PASSED</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shared Size:   2048</span></span>
+<span class="line"><span>Constant Size: 0</span></span>
+<span class="line"><span>Local Size:    0</span></span>
+<span class="line"><span>Max Threads Per Block: 1024</span></span>
+<span class="line"><span>Number of Registers: 12</span></span>
+<span class="line"><span>PTX Version: 89</span></span>
+<span class="line"><span>Binary Version: 89</span></span>
+<span class="line"><span>simple_kernel(const int2 *pIn, int *pOut, int a) PASSED</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shared Size:   2048</span></span>
+<span class="line"><span>Constant Size: 0</span></span>
+<span class="line"><span>Local Size:    0</span></span>
+<span class="line"><span>Max Threads Per Block: 1024</span></span>
+<span class="line"><span>Number of Registers: 16</span></span>
+<span class="line"><span>PTX Version: 89</span></span>
+<span class="line"><span>Binary Version: 89</span></span>
+<span class="line"><span>simple_kernel(const int *pIn1, const int *pIn2, int *pOut, int a) PASSED</span></span></code></pre>
+<h2 id="cudacompressiblememory">cudaCompressibleMemory</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Generic memory compression support is available</span></span>
+<span class="line"><span>Running saxpy on 167772160 bytes of Compressible memory</span></span>
+<span class="line"><span>Running saxpy with 120 blocks x 768 threads = 0.188 ms 2.671 TB/s</span></span>
+<span class="line"><span>Running saxpy on 167772160 bytes of Non-Compressible memory</span></span>
+<span class="line"><span>Running saxpy with 120 blocks x 768 threads = 1.164 ms 0.432 TB/s</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="cudaopenmp">cudaOpenMP</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./cudaOpenMP Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>number of host CPUs:	20</span></span>
+<span class="line"><span>number of CUDA devices:	1</span></span>
+<span class="line"><span>   0: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>---------------------------</span></span>
+<span class="line"><span>CPU thread 0 (of 1) uses CUDA device 0</span></span>
+<span class="line"><span>---------------------------</span></span></code></pre>
+<h2 id="cudatensorcoregemm">cudaTensorCoreGemm</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Initializing...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>M: 4096 (16 x 256)</span></span>
+<span class="line"><span>N: 4096 (16 x 256)</span></span>
+<span class="line"><span>K: 4096 (16 x 256)</span></span>
+<span class="line"><span>Preparing data for GPU...</span></span>
+<span class="line"><span>Required shared memory size: 64 Kb</span></span>
+<span class="line"><span>Computing... using high performance kernel compute_gemm </span></span>
+<span class="line"><span>Time: 2.207872 ms</span></span>
+<span class="line"><span>TFLOPS: 62.25</span></span></code></pre>
+<h2 id="devicequery">deviceQuery</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./deviceQuery Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> CUDA Device Query (Runtime API) version (CUDART static linking)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Detected 1 CUDA Capable device(s)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device 0: "NVIDIA GeForce RTX 4070 Ti"</span></span>
+<span class="line"><span>  CUDA Driver Version / Runtime Version          12.2 / 12.1</span></span>
+<span class="line"><span>  CUDA Capability Major/Minor version number:    8.9</span></span>
+<span class="line"><span>  Total amount of global memory:                 11976 MBytes (12557942784 bytes)</span></span>
+<span class="line"><span>  (060) Multiprocessors, (128) CUDA Cores/MP:    7680 CUDA Cores</span></span>
+<span class="line"><span>  GPU Max Clock rate:                            2730 MHz (2.73 GHz)</span></span>
+<span class="line"><span>  Memory Clock rate:                             10501 Mhz</span></span>
+<span class="line"><span>  Memory Bus Width:                              192-bit</span></span>
+<span class="line"><span>  L2 Cache Size:                                 50331648 bytes</span></span>
+<span class="line"><span>  Maximum Texture Dimension Size (x,y,z)         1D=(131072), 2D=(131072, 65536), 3D=(16384, 16384, 16384)</span></span>
+<span class="line"><span>  Maximum Layered 1D Texture Size, (num) layers  1D=(32768), 2048 layers</span></span>
+<span class="line"><span>  Maximum Layered 2D Texture Size, (num) layers  2D=(32768, 32768), 2048 layers</span></span>
+<span class="line"><span>  Total amount of constant memory:               65536 bytes</span></span>
+<span class="line"><span>  Total amount of shared memory per block:       49152 bytes</span></span>
+<span class="line"><span>  Total shared memory per multiprocessor:        102400 bytes</span></span>
+<span class="line"><span>  Total number of registers available per block: 65536</span></span>
+<span class="line"><span>  Warp size:                                     32</span></span>
+<span class="line"><span>  Maximum number of threads per multiprocessor:  1536</span></span>
+<span class="line"><span>  Maximum number of threads per block:           1024</span></span>
+<span class="line"><span>  Max dimension size of a thread block (x,y,z): (1024, 1024, 64)</span></span>
+<span class="line"><span>  Max dimension size of a grid size    (x,y,z): (2147483647, 65535, 65535)</span></span>
+<span class="line"><span>  Maximum memory pitch:                          2147483647 bytes</span></span>
+<span class="line"><span>  Texture alignment:                             512 bytes</span></span>
+<span class="line"><span>  Concurrent copy and kernel execution:          Yes with 2 copy engine(s)</span></span>
+<span class="line"><span>  Run time limit on kernels:                     Yes</span></span>
+<span class="line"><span>  Integrated GPU sharing Host Memory:            No</span></span>
+<span class="line"><span>  Support host page-locked memory mapping:       Yes</span></span>
+<span class="line"><span>  Alignment requirement for Surfaces:            Yes</span></span>
+<span class="line"><span>  Device has ECC support:                        Disabled</span></span>
+<span class="line"><span>  Device supports Unified Addressing (UVA):      Yes</span></span>
+<span class="line"><span>  Device supports Managed Memory:                Yes</span></span>
+<span class="line"><span>  Device supports Compute Preemption:            Yes</span></span>
+<span class="line"><span>  Supports Cooperative Kernel Launch:            Yes</span></span>
+<span class="line"><span>  Supports MultiDevice Co-op Kernel Launch:      Yes</span></span>
+<span class="line"><span>  Device PCI Domain ID / Bus ID / location ID:   0 / 1 / 0</span></span>
+<span class="line"><span>  Compute Mode:</span></span>
+<span class="line"><span>     &lt; Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) &gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 12.2, CUDA Runtime Version = 12.1, NumDevs = 1</span></span>
+<span class="line"><span>Result = PASS</span></span></code></pre>
+<h2 id="devicequerydrv">deviceQueryDrv</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./deviceQueryDrv Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA Device Query (Driver API) statically linked version </span></span>
+<span class="line"><span>Detected 1 CUDA Capable device(s)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device 0: "NVIDIA GeForce RTX 4070 Ti"</span></span>
+<span class="line"><span>  CUDA Driver Version:                           12.2</span></span>
+<span class="line"><span>  CUDA Capability Major/Minor version number:    8.9</span></span>
+<span class="line"><span>  Total amount of global memory:                 11976 MBytes (12557942784 bytes)</span></span>
+<span class="line"><span>  (60) Multiprocessors, (128) CUDA Cores/MP:     7680 CUDA Cores</span></span>
+<span class="line"><span>  GPU Max Clock rate:                            2730 MHz (2.73 GHz)</span></span>
+<span class="line"><span>  Memory Clock rate:                             10501 Mhz</span></span>
+<span class="line"><span>  Memory Bus Width:                              192-bit</span></span>
+<span class="line"><span>  L2 Cache Size:                                 50331648 bytes</span></span>
+<span class="line"><span>  Max Texture Dimension Sizes                    1D=(131072) 2D=(131072, 65536) 3D=(16384, 16384, 16384)</span></span>
+<span class="line"><span>  Maximum Layered 1D Texture Size, (num) layers  1D=(32768), 2048 layers</span></span>
+<span class="line"><span>  Maximum Layered 2D Texture Size, (num) layers  2D=(32768, 32768), 2048 layers</span></span>
+<span class="line"><span>  Total amount of constant memory:               65536 bytes</span></span>
+<span class="line"><span>  Total amount of shared memory per block:       49152 bytes</span></span>
+<span class="line"><span>  Total number of registers available per block: 65536</span></span>
+<span class="line"><span>  Warp size:                                     32</span></span>
+<span class="line"><span>  Maximum number of threads per multiprocessor:  1536</span></span>
+<span class="line"><span>  Maximum number of threads per block:           1024</span></span>
+<span class="line"><span>  Max dimension size of a thread block (x,y,z): (1024, 1024, 64)</span></span>
+<span class="line"><span>  Max dimension size of a grid size (x,y,z):    (2147483647, 65535, 65535)</span></span>
+<span class="line"><span>  Texture alignment:                             512 bytes</span></span>
+<span class="line"><span>  Maximum memory pitch:                          2147483647 bytes</span></span>
+<span class="line"><span>  Concurrent copy and kernel execution:          Yes with 2 copy engine(s)</span></span>
+<span class="line"><span>  Run time limit on kernels:                     Yes</span></span>
+<span class="line"><span>  Integrated GPU sharing Host Memory:            No</span></span>
+<span class="line"><span>  Support host page-locked memory mapping:       Yes</span></span>
+<span class="line"><span>  Concurrent kernel execution:                   Yes</span></span>
+<span class="line"><span>  Alignment requirement for Surfaces:            Yes</span></span>
+<span class="line"><span>  Device has ECC support:                        Disabled</span></span>
+<span class="line"><span>  Device supports Unified Addressing (UVA):      Yes</span></span>
+<span class="line"><span>  Device supports Managed Memory:                Yes</span></span>
+<span class="line"><span>  Device supports Compute Preemption:            Yes</span></span>
+<span class="line"><span>  Supports Cooperative Kernel Launch:            Yes</span></span>
+<span class="line"><span>  Supports MultiDevice Co-op Kernel Launch:      Yes</span></span>
+<span class="line"><span>  Device PCI Domain ID / Bus ID / location ID:   0 / 1 / 0</span></span>
+<span class="line"><span>  Compute Mode:</span></span>
+<span class="line"><span>     &lt; Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) &gt;</span></span>
+<span class="line"><span>Result = PASS</span></span></code></pre>
+<h2 id="dmmatensorcoregemm">dmmaTensorCoreGemm</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Initializing...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>M: 8192 (8 x 1024)</span></span>
+<span class="line"><span>N: 8192 (8 x 1024)</span></span>
+<span class="line"><span>K: 4096 (4 x 1024)</span></span>
+<span class="line"><span>Preparing data for GPU...</span></span>
+<span class="line"><span>Required shared memory size: 68 Kb</span></span>
+<span class="line"><span>Computing using high performance kernel = 0 - compute_dgemm_async_copy</span></span>
+<span class="line"><span>Time: 942.316528 ms</span></span>
+<span class="line"><span>FP64 TFLOPS: 0.58</span></span></code></pre>
+<h2 id="dwthaar1d">dwtHaar1D</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./dwtHaar1D Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>source file    = "../../../../Samples/5_Domain_Specific/dwtHaar1D/data/signal.dat"</span></span>
+<span class="line"><span>reference file = "result.dat"</span></span>
+<span class="line"><span>gold file      = "../../../../Samples/5_Domain_Specific/dwtHaar1D/data/regression.gold.dat"</span></span>
+<span class="line"><span>Reading signal from "../../../../Samples/5_Domain_Specific/dwtHaar1D/data/signal.dat"</span></span>
+<span class="line"><span>Writing result to "result.dat"</span></span>
+<span class="line"><span>Reading reference result from "../../../../Samples/5_Domain_Specific/dwtHaar1D/data/regression.gold.dat"</span></span>
+<span class="line"><span>Test success!</span></span></code></pre>
+<h2 id="dxtc">dxtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./dxtc Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Image Loaded '../../../../Samples/5_Domain_Specific/dxtc/data/teapot512_std.ppm', 512 x 512 pixels</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running DXT Compression on 512 x 512 image...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>16384 Blocks, 64 Threads per Block, 1048576 Threads in Grid...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>dxtc, Throughput = 530.6559 MPixels/s, Time = 0.00049 s, Size = 262144 Pixels, NumDevsUsed = 1, Workgroup = 64</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Checking accuracy...</span></span>
+<span class="line"><span>RMS(reference, result) = 0.000000</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="encode_output">encode_output</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./markdown_echo_for.sh: line 10: ./encode_output: Is a directory</span></span></code></pre>
+<h2 id="fastwalshtransform">fastWalshTransform</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./fastWalshTransform Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Initializing data...</span></span>
+<span class="line"><span>...allocating CPU memory</span></span>
+<span class="line"><span>...allocating GPU memory</span></span>
+<span class="line"><span>...generating data</span></span>
+<span class="line"><span>Data length: 8388608; kernel length: 128</span></span>
+<span class="line"><span>Running GPU dyadic convolution using Fast Walsh Transform...</span></span>
+<span class="line"><span>GPU time: 1.171000 ms; GOP/s: 247.145154</span></span>
+<span class="line"><span>Reading back GPU results...</span></span>
+<span class="line"><span>Running straightforward CPU dyadic convolution...</span></span>
+<span class="line"><span>Comparing the results...</span></span>
+<span class="line"><span>Shutting down...</span></span>
+<span class="line"><span>L2 norm: 1.021579E-07</span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="fdtd3d">FDTD3d</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./FDTD3d Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Set-up, based upon target device GMEM size...</span></span>
+<span class="line"><span> getTargetDeviceGlobalMemSize</span></span>
+<span class="line"><span> cudaGetDeviceCount</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> cudaGetDeviceProperties</span></span>
+<span class="line"><span> generateRandomData</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>FDTD on 376 x 376 x 376 volume with symmetric filter radius 4 for 5 timesteps...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>fdtdReference...</span></span>
+<span class="line"><span> calloc intermediate</span></span>
+<span class="line"><span> Host FDTD loop</span></span>
+<span class="line"><span>	t = 0</span></span>
+<span class="line"><span>	t = 1</span></span>
+<span class="line"><span>	t = 2</span></span>
+<span class="line"><span>	t = 3</span></span>
+<span class="line"><span>	t = 4</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>fdtdReference complete</span></span>
+<span class="line"><span>fdtdGPU...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> set block size to 32x16</span></span>
+<span class="line"><span> set grid size to 12x24</span></span>
+<span class="line"><span> GPU FDTD loop</span></span>
+<span class="line"><span>	t = 0 launch kernel</span></span>
+<span class="line"><span>	t = 1 launch kernel</span></span>
+<span class="line"><span>	t = 2 launch kernel</span></span>
+<span class="line"><span>	t = 3 launch kernel</span></span>
+<span class="line"><span>	t = 4 launch kernel</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>fdtdGPU complete</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CompareData (tolerance 0.000100)...</span></span></code></pre>
+<h2 id="fp16scalarproduct">fp16ScalarProduct</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Result native operators	: 658990.000000 </span></span>
+<span class="line"><span>Result intrinsics	: 658990.000000 </span></span>
+<span class="line"><span>&amp;&amp;&amp;&amp; fp16ScalarProduct PASSED</span></span></code></pre>
+<h2 id="globaltoshmemasynccopy">globalToShmemAsyncCopy</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[globalToShmemAsyncCopy] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>MatrixA(1280,1280), MatrixB(1280,1280)</span></span>
+<span class="line"><span>Running kernel = 0 - AsyncCopyMultiStageLargeChunk</span></span>
+<span class="line"><span>Computing result using CUDA Kernel...</span></span>
+<span class="line"><span>done</span></span>
+<span class="line"><span>Performance= 2897.51 GFlop/s, Time= 1.448 msec, Size= 4194304000 Ops, WorkgroupSize= 256 threads/block</span></span>
+<span class="line"><span>Checking computed result for correctness: Result = PASS</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="graphmemoryfootprint">graphMemoryFootprint</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Driver version is: 12.2</span></span>
+<span class="line"><span>Running sample.</span></span>
+<span class="line"><span>================================</span></span>
+<span class="line"><span>Running virtual address reuse example.</span></span>
+<span class="line"><span>Sequential allocations &amp; frees within a single graph enable CUDA to reuse virtual addresses.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Check confirms that d_a and d_b share a virtual address.</span></span>
+<span class="line"><span>    FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Cleaning up example by trimming device memory.</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>================================</span></span>
+<span class="line"><span>Running physical memory reuse example.</span></span>
+<span class="line"><span>CUDA reuses the same physical memory for allocations from separate graphs when the allocation lifetimes don't overlap.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Creating the graph execs does not reserve any physical memory.</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>The first graph launched reserves the memory it needs.</span></span>
+<span class="line"><span>    FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>A subsequent launch of the same graph in the same stream reuses the same physical memory. Thus the memory footprint does not grow here.</span></span>
+<span class="line"><span>    FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Subsequent launches of other graphs in the same stream also reuse the physical memory. Thus the memory footprint does not grow here.</span></span>
+<span class="line"><span>01:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>02:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>03:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>04:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>05:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>06:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>07:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Check confirms all graphs use a different virtual address.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Cleaning up example by trimming device memory.</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>================================</span></span>
+<span class="line"><span>Running simultaneous streams example.</span></span>
+<span class="line"><span>Graphs that can run concurrently need separate physical memory. In this example, each graph launched in a separate stream increases the total memory footprint.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>When launching a new graph, CUDA may reuse physical memory from a graph whose execution has already finished -- even if the new graph is being launched in a different stream from the completed graph. Therefore, a kernel node is added to the graphs to increase runtime.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Initial footprint:</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Each graph launch in a seperate stream grows the memory footprint:</span></span>
+<span class="line"><span>01:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>02:     FOOTPRINT: 134217728 bytes</span></span>
+<span class="line"><span>03:     FOOTPRINT: 201326592 bytes</span></span>
+<span class="line"><span>04:     FOOTPRINT: 268435456 bytes</span></span>
+<span class="line"><span>05:     FOOTPRINT: 335544320 bytes</span></span>
+<span class="line"><span>06:     FOOTPRINT: 402653184 bytes</span></span>
+<span class="line"><span>07:     FOOTPRINT: 469762048 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Cleaning up example by trimming device memory.</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>================================</span></span>
+<span class="line"><span>Running unfreed streams example.</span></span>
+<span class="line"><span>CUDA cannot reuse phyiscal memory from graphs which do not free their allocations.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Despite being launched in the same stream, each graph launch grows the memory footprint. Since the allocation is not freed, CUDA keeps the memory valid for use.</span></span>
+<span class="line"><span>00:     FOOTPRINT: 67108864 bytes</span></span>
+<span class="line"><span>01:     FOOTPRINT: 134217728 bytes</span></span>
+<span class="line"><span>02:     FOOTPRINT: 201326592 bytes</span></span>
+<span class="line"><span>03:     FOOTPRINT: 268435456 bytes</span></span>
+<span class="line"><span>04:     FOOTPRINT: 335544320 bytes</span></span>
+<span class="line"><span>05:     FOOTPRINT: 402653184 bytes</span></span>
+<span class="line"><span>06:     FOOTPRINT: 469762048 bytes</span></span>
+<span class="line"><span>07:     FOOTPRINT: 536870912 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Trimming does not impact the memory footprint since the un-freed allocations are still holding onto the memory.</span></span>
+<span class="line"><span>    FOOTPRINT: 536870912 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Freeing the allocations does not shrink the footprint.</span></span>
+<span class="line"><span>    FOOTPRINT: 536870912 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Since the allocations are now freed, trimming does reduce the footprint even when the graph execs are not yet destroyed.</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Cleaning up example by trimming device memory.</span></span>
+<span class="line"><span>    FOOTPRINT: 0 bytes</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>================================</span></span>
+<span class="line"><span>Sample complete.</span></span></code></pre>
+<h2 id="graphmemorynodes">graphMemoryNodes</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Driver version is: 12.2</span></span>
+<span class="line"><span>Setting up sample.</span></span>
+<span class="line"><span>Setup complete.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running negateSquares in a stream.</span></span>
+<span class="line"><span>Validating negateSquares in a stream...</span></span>
+<span class="line"><span>Validation PASSED!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running negateSquares in a stream-captured graph.</span></span>
+<span class="line"><span>Validating negateSquares in a stream-captured graph...</span></span>
+<span class="line"><span>Validation PASSED!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running negateSquares in an explicitly constructed graph.</span></span>
+<span class="line"><span>Check verified that d_negSquare and d_input share a virtual address.</span></span>
+<span class="line"><span>Validating negateSquares in an explicitly constructed graph...</span></span>
+<span class="line"><span>Validation PASSED!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running negateSquares with d_negSquare freed outside the stream.</span></span>
+<span class="line"><span>Check verified that d_negSquare and d_input share a virtual address.</span></span>
+<span class="line"><span>Validating negateSquares with d_negSquare freed outside the stream...</span></span>
+<span class="line"><span>Validation PASSED!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running negateSquares with d_negSquare freed outside the graph.</span></span>
+<span class="line"><span>Validating negateSquares with d_negSquare freed outside the graph...</span></span>
+<span class="line"><span>Validation PASSED!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Running negateSquares with d_negSquare freed in a different graph.</span></span>
+<span class="line"><span>Validating negateSquares with d_negSquare freed in a different graph...</span></span>
+<span class="line"><span>Validation PASSED!</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Cleaning up sample.</span></span>
+<span class="line"><span>Cleanup complete. Exiting sample.</span></span></code></pre>
+<h2 id="hsopticalflow">HSOpticalFlow</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>HSOpticalFlow Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Loading "frame10.ppm" ...</span></span>
+<span class="line"><span>Loading "frame11.ppm" ...</span></span>
+<span class="line"><span>Computing optical flow on CPU...</span></span>
+<span class="line"><span>Computing optical flow on GPU...</span></span>
+<span class="line"><span>L1 error : 0.044308</span></span></code></pre>
+<h2 id="immatensorcoregemm">immaTensorCoreGemm</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Initializing...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>M: 4096 (16 x 256)</span></span>
+<span class="line"><span>N: 4096 (16 x 256)</span></span>
+<span class="line"><span>K: 4096 (16 x 256)</span></span>
+<span class="line"><span>Preparing data for GPU...</span></span>
+<span class="line"><span>Required shared memory size: 64 Kb</span></span>
+<span class="line"><span>Computing... using high performance kernel compute_gemm_imma </span></span>
+<span class="line"><span>Time: 0.983040 ms</span></span>
+<span class="line"><span>TOPS: 139.81</span></span></code></pre>
+<h2 id="jacobicudagraphs">jacobiCudaGraphs</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CPU iterations : 2954</span></span>
+<span class="line"><span>CPU error : 4.988e-03</span></span>
+<span class="line"><span>CPU Processing time: 1204.943970 (ms)</span></span>
+<span class="line"><span>GPU iterations : 2954</span></span>
+<span class="line"><span>GPU error : 4.988e-03</span></span>
+<span class="line"><span>GPU Processing time: 63.724998 (ms)</span></span>
+<span class="line"><span>&amp;&amp;&amp;&amp; jacobiCudaGraphs PASSED</span></span></code></pre>
+<h2 id="matrixmul">matrixMul</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[Matrix Multiply Using CUDA] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>MatrixA(320,320), MatrixB(640,320)</span></span>
+<span class="line"><span>Computing result using CUDA Kernel...</span></span>
+<span class="line"><span>done</span></span>
+<span class="line"><span>Performance= 2698.52 GFlop/s, Time= 0.049 msec, Size= 131072000 Ops, WorkgroupSize= 1024 threads/block</span></span>
+<span class="line"><span>Checking computed result for correctness: Result = PASS</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="matrixmuldrv">matrixMulDrv</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ matrixMulDrv (Driver API) ]</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>  Total amount of global memory:     12557942784 bytes</span></span>
+<span class="line"><span>&gt; findModulePath found file at &lt;./matrixMul_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./matrixMul_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>&gt; 16 block size selected</span></span>
+<span class="line"><span>Processing time: 0.023000 (ms)</span></span>
+<span class="line"><span>Checking computed result for correctness: Result = PASS</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="matrixmuldynlinkjit">matrixMulDynlinkJIT</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ matrixMulDynlinkJIT (CUDA dynamic linking) ]</span></span>
+<span class="line"><span>&gt; Device 0: "NVIDIA GeForce RTX 4070 Ti" with Compute 8.9 capability</span></span>
+<span class="line"><span>&gt; Compiling CUDA module</span></span>
+<span class="line"><span>&gt; PTX JIT log:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test run success!</span></span></code></pre>
+<h2 id="matrixmul_nvrtc">matrixMul_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[Matrix Multiply Using CUDA] - Starting...</span></span>
+<span class="line"><span>MatrixA(320,320), MatrixB(640,320)</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>Computing result using CUDA Kernel...</span></span>
+<span class="line"><span>Checking computed result for correctness: Result = PASS</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="memmapipcdrv">memMapIPCDrv</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; findModulePath found file at &lt;./memMapIpc_kernel64.ptx&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./memMapIpc_kernel64.ptx&gt;</span></span>
+<span class="line"><span>&gt; PTX JIT log:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Step 0 done</span></span>
+<span class="line"><span>Process 0: verifying...</span></span></code></pre>
+<h2 id="mergesort">mergeSort</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./mergeSort Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Allocating and initializing host arrays...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Allocating and initializing CUDA arrays...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Initializing GPU merge sort...</span></span>
+<span class="line"><span>Running GPU merge sort...</span></span>
+<span class="line"><span>Time: 2.122000 ms</span></span>
+<span class="line"><span>Reading back GPU merge sort results...</span></span>
+<span class="line"><span>Inspecting the results...</span></span>
+<span class="line"><span>...inspecting keys array: OK</span></span>
+<span class="line"><span>...inspecting keys and values array: OK</span></span>
+<span class="line"><span>...stability property: stable!</span></span>
+<span class="line"><span>Shutting down...</span></span></code></pre>
+<h2 id="montecarlomultigpu">MonteCarloMultiGPU</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./MonteCarloMultiGPU Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Using single CPU thread for multiple GPUs</span></span>
+<span class="line"><span>MonteCarloMultiGPU</span></span>
+<span class="line"><span>==================</span></span>
+<span class="line"><span>Parallelization method  = streamed</span></span>
+<span class="line"><span>Problem scaling         = weak</span></span>
+<span class="line"><span>Number of GPUs          = 1</span></span>
+<span class="line"><span>Total number of options = 8192</span></span>
+<span class="line"><span>Number of paths         = 262144</span></span>
+<span class="line"><span>main(): generating input data...</span></span>
+<span class="line"><span>main(): starting 1 host threads...</span></span>
+<span class="line"><span>main(): GPU statistics, streamed</span></span>
+<span class="line"><span>GPU Device #0: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>Options         : 8192</span></span>
+<span class="line"><span>Simulation paths: 262144</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Total time (ms.): 6.029000</span></span>
+<span class="line"><span>	Note: This is elapsed time for all to compute.</span></span>
+<span class="line"><span>Options per sec.: 1358766.008351</span></span>
+<span class="line"><span>main(): comparing Monte Carlo and Black-Scholes results...</span></span>
+<span class="line"><span>Shutting down...</span></span>
+<span class="line"><span>Test Summary...</span></span>
+<span class="line"><span>L1 norm        : 4.898407E-04</span></span>
+<span class="line"><span>Average reserve: 12.983048</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test passed</span></span></code></pre>
+<h2 id="newdelete">newdelete</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>newdelete Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> &gt; Container = Vector test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> &gt; Container = Vector, using placement new on SMEM buffer test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> &gt; Container = Vector, with user defined datatype test OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test Summary: 3/3 succesfully run</span></span></code></pre>
+<h2 id="nv12tobgrandresize">NV12toBGRandResize</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>TEST#1:</span></span>
+<span class="line"><span>  CUDA resize nv12(1920x1080 --&gt; 640x480), batch: 24, average time: 0.036 ms ==&gt; 0.001 ms/frame</span></span>
+<span class="line"><span>  CUDA convert nv12(640x480) to bgr(640x480), batch: 24, average time: 0.230 ms ==&gt; 0.010 ms/frame</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>TEST#2:</span></span>
+<span class="line"><span>  CUDA convert nv12(1920x1080) to bgr(1920x1080), batch: 24, average time: 1.630 ms ==&gt; 0.068 ms/frame</span></span>
+<span class="line"><span>  CUDA resize bgr(1920x1080 --&gt; 640x480), batch: 24, average time: 1.223 ms ==&gt; 0.051 ms/frame</span></span></code></pre>
+<h2 id="p2pbandwidthlatencytest">p2pBandwidthLatencyTest</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[P2P (Peer-to-Peer) GPU Bandwidth Latency Test]</span></span>
+<span class="line"><span>Device: 0, NVIDIA GeForce RTX 4070 Ti, pciBusID: 1, pciDeviceID: 0, pciDomainID:0</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>***NOTE: In case a device doesn't have P2P access to other one, it falls back to normal memcopy procedure.</span></span>
+<span class="line"><span>So you can see lesser Bandwidth (GB/s) and unstable Latency (us) in those cases.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>P2P Connectivity Matrix</span></span>
+<span class="line"><span>     D\D     0</span></span>
+<span class="line"><span>     0	     1</span></span>
+<span class="line"><span>Unidirectional P2P=Disabled Bandwidth Matrix (GB/s)</span></span>
+<span class="line"><span>   D\D     0 </span></span>
+<span class="line"><span>     0 428.20 </span></span>
+<span class="line"><span>Unidirectional P2P=Enabled Bandwidth (P2P Writes) Matrix (GB/s)</span></span>
+<span class="line"><span>   D\D     0 </span></span>
+<span class="line"><span>     0 389.94 </span></span>
+<span class="line"><span>Bidirectional P2P=Disabled Bandwidth Matrix (GB/s)</span></span>
+<span class="line"><span>   D\D     0 </span></span>
+<span class="line"><span>     0 387.46 </span></span>
+<span class="line"><span>Bidirectional P2P=Enabled Bandwidth Matrix (GB/s)</span></span>
+<span class="line"><span>   D\D     0 </span></span>
+<span class="line"><span>     0 390.17 </span></span>
+<span class="line"><span>P2P=Disabled Latency Matrix (us)</span></span>
+<span class="line"><span>   GPU     0 </span></span>
+<span class="line"><span>     0   1.20 </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>   CPU     0 </span></span>
+<span class="line"><span>     0   1.11 </span></span>
+<span class="line"><span>P2P=Enabled Latency (P2P Writes) Matrix (us)</span></span>
+<span class="line"><span>   GPU     0 </span></span>
+<span class="line"><span>     0   1.16 </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>   CPU     0 </span></span>
+<span class="line"><span>     0   1.08 </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.</span></span></code></pre>
+<h2 id="ptxjit">ptxjit</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[PTX Just In Time (JIT) Compilation (no-qatest)] - Starting...</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; findModulePath &lt;./ptxjit_kernel64.ptx&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./ptxjit_kernel64.ptx&gt;</span></span>
+<span class="line"><span>Loading ptxjit_kernel[] program</span></span>
+<span class="line"><span>CUDA Link Completed in 0.000000ms. Linker Output:</span></span>
+<span class="line"><span>ptxas info    : 0 bytes gmem</span></span>
+<span class="line"><span>ptxas info    : Compiling entry function 'myKernel' for 'sm_89'</span></span>
+<span class="line"><span>ptxas info    : Function properties for myKernel</span></span>
+<span class="line"><span>ptxas         .     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads</span></span>
+<span class="line"><span>ptxas info    : Used 8 registers, 360 bytes cmem[0]</span></span>
+<span class="line"><span>info    : 0 bytes gmem</span></span>
+<span class="line"><span>info    : Function properties for 'myKernel':</span></span>
+<span class="line"><span>info    : used 8 registers, 0 stack, 0 bytes smem, 360 bytes cmem[0], 0 bytes lmem</span></span>
+<span class="line"><span>CUDA kernel launched</span></span></code></pre>
+<h2 id="quasirandomgenerator">quasirandomGenerator</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./quasirandomGenerator Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Allocating GPU memory...</span></span>
+<span class="line"><span>Allocating CPU memory...</span></span>
+<span class="line"><span>Initializing QRNG tables...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing QRNG...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>quasirandomGenerator, Throughput = 59.8047 GNumbers/s, Time = 0.00005 s, Size = 3145728 Numbers, NumDevsUsed = 1, Workgroup = 384</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reading GPU results...</span></span>
+<span class="line"><span>Comparing to the CPU results...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>L1 norm: 7.275964E-12</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing inverseCNDgpu()...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>quasirandomGenerator-inverse, Throughput = 186.6901 GNumbers/s, Time = 0.00002 s, Size = 3145728 Numbers, NumDevsUsed = 1, Workgroup = 128</span></span>
+<span class="line"><span>Reading GPU results...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Comparing to the CPU results...</span></span>
+<span class="line"><span>L1 norm: 9.439909E-08</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shutting down...</span></span></code></pre>
+<h2 id="quasirandomgenerator_nvrtc">quasirandomGenerator_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./quasirandomGenerator_nvrtc Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>Allocating GPU memory...</span></span>
+<span class="line"><span>Allocating CPU memory...</span></span>
+<span class="line"><span>Initializing QRNG tables...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing QRNG...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>quasirandomGenerator, Throughput = 57.5614 GNumbers/s, Time = 0.00005 s, Size = 3145728 Numbers, NumDevsUsed = 1, Workgroup = 384</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reading GPU results...</span></span>
+<span class="line"><span>Comparing to the CPU results...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>L1 norm: 7.275964E-12</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Testing inverseCNDgpu()...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>quasirandomGenerator-inverse, Throughput = 162.9911 GNumbers/s, Time = 0.00002 s, Size = 3145728 Numbers, NumDevsUsed = 1, Workgroup = 128</span></span>
+<span class="line"><span>Reading GPU results...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Comparing to the CPU results...</span></span>
+<span class="line"><span>L1 norm: 9.439909E-08</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Shutting down...</span></span></code></pre>
+<h2 id="simpleassert">simpleAssert</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleAssert.cu:63: void testKernel(int): block: [1,0,0], thread: [28,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>simpleAssert.cu:63: void testKernel(int): block: [1,0,0], thread: [29,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>simpleAssert.cu:63: void testKernel(int): block: [1,0,0], thread: [30,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>simpleAssert.cu:63: void testKernel(int): block: [1,0,0], thread: [31,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>simpleAssert starting...</span></span>
+<span class="line"><span>OS_System_Type.release = 5.15.0-82-generic</span></span>
+<span class="line"><span>OS Info: &lt;#91~20.04.1-Ubuntu SMP Fri Aug 18 16:24:39 UTC 2023&gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Launch kernel to generate assertion failures</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>-- Begin assert output</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>-- End assert output</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device assert failed as expected, CUDA error message is: device-side assert triggered</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>simpleAssert completed, returned OK</span></span></code></pre>
+<h2 id="simpleassert_nvrtc">simpleAssert_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>../../../../Samples/0_Introduction/simpleAssert_nvrtc/simpleAssert_kernel.cu:37: void testKernel(int): block: [1,0,0], thread: [28,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>../../../../Samples/0_Introduction/simpleAssert_nvrtc/simpleAssert_kernel.cu:37: void testKernel(int): block: [1,0,0], thread: [29,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>../../../../Samples/0_Introduction/simpleAssert_nvrtc/simpleAssert_kernel.cu:37: void testKernel(int): block: [1,0,0], thread: [30,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>../../../../Samples/0_Introduction/simpleAssert_nvrtc/simpleAssert_kernel.cu:37: void testKernel(int): block: [1,0,0], thread: [31,0,0] Assertion `gtid &lt; N` failed.</span></span>
+<span class="line"><span>simpleAssert_nvrtc starting...</span></span>
+<span class="line"><span>Launch kernel to generate assertion failures</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>-- Begin assert output</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>-- End assert output</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device assert failed as expected</span></span></code></pre>
+<h2 id="simpleatomicintrinsics">simpleAtomicIntrinsics</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleAtomicIntrinsics starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Processing time: 0.564000 (ms)</span></span>
+<span class="line"><span>simpleAtomicIntrinsics completed, returned OK</span></span></code></pre>
+<h2 id="simpleatomicintrinsics_nvrtc">simpleAtomicIntrinsics_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleAtomicIntrinsics_nvrtc starting...</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>Processing time: 0.108000 (ms)</span></span>
+<span class="line"><span>simpleAtomicIntrinsics_nvrtc completed, returned OK</span></span></code></pre>
+<h2 id="simpleattributes">simpleAttributes</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./simpleAttributes Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Processing time: 6674.319824 (ms)</span></span></code></pre>
+<h2 id="simpleawbarrier">simpleAWBarrier</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./simpleAWBarrier starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Launching normVecByDotProductAWBarrier kernel with numBlocks = 120 blockSize = 768</span></span>
+<span class="line"><span>Result = PASSED</span></span>
+<span class="line"><span>./simpleAWBarrier completed, returned OK</span></span></code></pre>
+<h2 id="simplecallback">simpleCallback</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Starting simpleCallback</span></span>
+<span class="line"><span>Found 1 CUDA capable GPUs</span></span>
+<span class="line"><span>GPU[0] NVIDIA GeForce RTX 4070 Ti supports SM 8.9, capable GPU Callback Functions</span></span>
+<span class="line"><span>1 GPUs available to run Callback Functions</span></span>
+<span class="line"><span>Starting 8 heterogeneous computing workloads</span></span>
+<span class="line"><span>Total of 8 workloads finished:</span></span>
+<span class="line"><span>Success</span></span></code></pre>
+<h2 id="simplecooperativegroups">simpleCooperativeGroups</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span></span></span>
+<span class="line"><span>Launching a single block with 64 threads...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> Sum of all ranks 0..63 in threadBlockGroup is 2016 (expected 2016)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span> Now creating 4 groups, each of size 16 threads:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>   Sum of all ranks 0..15 in this tiledPartition16 group is 120 (expected 120)</span></span>
+<span class="line"><span>   Sum of all ranks 0..15 in this tiledPartition16 group is 120 (expected 120)</span></span>
+<span class="line"><span>   Sum of all ranks 0..15 in this tiledPartition16 group is 120 (expected 120)</span></span>
+<span class="line"><span>   Sum of all ranks 0..15 in this tiledPartition16 group is 120 (expected 120)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>...Done.</span></span></code></pre>
+<h2 id="simplecubemaptexture">simpleCubemapTexture</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA device [NVIDIA GeForce RTX 4070 Ti] has 60 Multi-Processors SM 8.9</span></span>
+<span class="line"><span>Covering Cubemap data array of 64~3 x 1: Grid size is 8 x 8, each block has 8 x 8 threads</span></span>
+<span class="line"><span>Processing time: 0.005 msec</span></span>
+<span class="line"><span>4915.20 Mtexlookups/sec</span></span>
+<span class="line"><span>Comparing kernel output to expected data</span></span></code></pre>
+<h2 id="simplecudagraphs">simpleCudaGraphs</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>16777216 elements</span></span>
+<span class="line"><span>threads per block  = 512</span></span>
+<span class="line"><span>Graph Launch iterations = 3</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Num of nodes in the graph created manually = 7</span></span>
+<span class="line"><span>[cudaGraphsManual] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsManual] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsManual] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>Cloned Graph Output.. </span></span>
+<span class="line"><span>[cudaGraphsManual] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsManual] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsManual] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Num of nodes in the graph created using stream capture API = 7</span></span>
+<span class="line"><span>[cudaGraphsUsingStreamCapture] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsUsingStreamCapture] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsUsingStreamCapture] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>Cloned Graph Output.. </span></span>
+<span class="line"><span>[cudaGraphsUsingStreamCapture] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsUsingStreamCapture] Host callback final reduced sum = 0.996214</span></span>
+<span class="line"><span>[cudaGraphsUsingStreamCapture] Host callback final reduced sum = 0.996214</span></span></code></pre>
+<h2 id="simplecufft_2d_mgpu">simpleCUFFT_2d_MGPU</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span></span></span>
+<span class="line"><span>Poisson equation using CUFFT library on Multiple GPUs is starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>No. of GPU on node 1</span></span>
+<span class="line"><span>Two GPUs are required to run simpleCUFFT_2d_MGPU sample code</span></span></code></pre>
+<h2 id="simpledrvruntime">simpleDrvRuntime</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleDrvRuntime..</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; findModulePath found file at &lt;./vectorAdd_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./vectorAdd_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>Result = PASS</span></span></code></pre>
+<h2 id="simplehyperq">simpleHyperQ</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>starting hyperQ...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; Detected Compute SM 8.9 hardware with 60 multi-processors</span></span>
+<span class="line"><span>Expected time for serial execution of 32 sets of kernels is between approx. 0.330s and 0.640s</span></span>
+<span class="line"><span>Expected time for fully concurrent execution of 32 sets of kernels is approx. 0.020s</span></span>
+<span class="line"><span>Measured time for sample = 0.058s</span></span></code></pre>
+<h2 id="simpleipc">simpleIPC</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Process 0: Starting on device 0...</span></span>
+<span class="line"><span>Step 0 done</span></span>
+<span class="line"><span>Process 0: verifying...</span></span>
+<span class="line"><span>Process 0 complete!</span></span></code></pre>
+<h2 id="simplelayeredtexture">simpleLayeredTexture</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[simpleLayeredTexture] - Starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA device [NVIDIA GeForce RTX 4070 Ti] has 60 Multi-Processors SM 8.9</span></span>
+<span class="line"><span>Covering 2D data array of 512 x 512: Grid size is 64 x 64, each block has 8 x 8 threads</span></span>
+<span class="line"><span>Processing time: 0.024 msec</span></span>
+<span class="line"><span>54613.33 Mtexlookups/sec</span></span>
+<span class="line"><span>Comparing kernel output to expected data</span></span></code></pre>
+<h2 id="simplempi">simpleMPI</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Invalid MIT-MAGIC-COOKIE-1 keyRunning on 1 nodes</span></span>
+<span class="line"><span>Average of square roots is: 0.667242</span></span>
+<span class="line"><span>PASSED</span></span></code></pre>
+<h2 id="simplemulticopy">simpleMultiCopy</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[simpleMultiCopy] - Starting...</span></span>
+<span class="line"><span>&gt; Using CUDA device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>[NVIDIA GeForce RTX 4070 Ti] has 60 MP(s) x 128 (Cores/MP) = 7680 (Cores)</span></span>
+<span class="line"><span>&gt; Device name: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; CUDA Capability 8.9 hardware with 60 multi-processors</span></span>
+<span class="line"><span>&gt; scale_factor = 1.00</span></span>
+<span class="line"><span>&gt; array_size   = 4194304</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Relevant properties of this CUDA device</span></span>
+<span class="line"><span>(X) Can overlap one CPU&lt;&gt;GPU data transfer with GPU kernel execution (device property "deviceOverlap")</span></span>
+<span class="line"><span>(X) Can overlap two CPU&lt;&gt;GPU data transfers with GPU kernel execution</span></span>
+<span class="line"><span>    (Compute Capability &gt;= 2.0 AND (Tesla product OR Quadro 4000/5000/6000/K5000)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Measured timings (throughput):</span></span>
+<span class="line"><span> Memcpy host to device	: 0.703936 ms (23.833440 GB/s)</span></span>
+<span class="line"><span> Memcpy device to host	: 0.640000 ms (26.214401 GB/s)</span></span>
+<span class="line"><span> Kernel			: 0.037728 ms (4446.887142 GB/s)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Theoretical limits for speedup gained from overlapped data transfers:</span></span>
+<span class="line"><span>No overlap at all (transfer-kernel-transfer): 1.381664 ms </span></span>
+<span class="line"><span>Compute can overlap with one transfer: 1.343936 ms</span></span>
+<span class="line"><span>Compute can overlap with both data transfers: 0.703936 ms</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Average measured timings over 10 repetitions:</span></span>
+<span class="line"><span> Avg. time when execution fully serialized	: 1.389363 ms</span></span>
+<span class="line"><span> Avg. time when overlapped using 4 streams	: 0.751098 ms</span></span>
+<span class="line"><span> Avg. speedup gained (serialized - overlapped)	: 0.638266 ms</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Measured throughput:</span></span>
+<span class="line"><span> Fully serialized execution		: 24.150944 GB/s</span></span>
+<span class="line"><span> Overlapped using 4 streams		: 44.673865 GB/s</span></span></code></pre>
+<h2 id="simplemultigpu">simpleMultiGPU</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Starting simpleMultiGPU</span></span>
+<span class="line"><span>CUDA-capable device count: 1</span></span>
+<span class="line"><span>Generating input data...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Computing with 1 GPUs...</span></span>
+<span class="line"><span>  GPU Processing time: 6.476000 (ms)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Computing with Host CPU...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Comparing GPU and Host CPU results...</span></span>
+<span class="line"><span>  GPU sum: 16777296.000000</span></span>
+<span class="line"><span>  CPU sum: 16777294.395033</span></span>
+<span class="line"><span>  Relative difference: 9.566307E-08 </span></span></code></pre>
+<h2 id="simpleoccupancy">simpleOccupancy</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>starting Simple Occupancy</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[ Manual configuration with 32 threads per block ]</span></span>
+<span class="line"><span>Potential occupancy: 50%</span></span>
+<span class="line"><span>Elapsed time: 0.054464ms</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[ Automatic, occupancy-based configuration ]</span></span>
+<span class="line"><span>Suggested block size: 768</span></span>
+<span class="line"><span>Minimum grid size for maximum occupancy: 120</span></span>
+<span class="line"><span>Potential occupancy: 100%</span></span>
+<span class="line"><span>Elapsed time: 0.008512ms</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Test PASSED</span></span></code></pre>
+<h2 id="simplep2p">simpleP2P</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[./simpleP2P] - Starting...</span></span>
+<span class="line"><span>Checking for multiple GPUs...</span></span>
+<span class="line"><span>CUDA-capable device count: 1</span></span>
+<span class="line"><span>Two or more GPUs with Peer-to-Peer access capability are required for ./simpleP2P.</span></span>
+<span class="line"><span>Waiving test.</span></span></code></pre>
+<h2 id="simplepitchlineartexture">simplePitchLinearTexture</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simplePitchLinearTexture starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Bandwidth (GB/s) for pitch linear: 1.40e+03; for array: 1.83e+03</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Texture fetch rate (Mpix/s) for pitch linear: 1.75e+05; for array: 2.29e+05</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>simplePitchLinearTexture completed, returned OK</span></span></code></pre>
+<h2 id="simpleprintf">simplePrintf</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device 0: "NVIDIA GeForce RTX 4070 Ti" with Compute 8.9 capability</span></span>
+<span class="line"><span>printf() is called. Output:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[2, 0]:		Value is:10</span></span>
+<span class="line"><span>[2, 1]:		Value is:10</span></span>
+<span class="line"><span>[2, 2]:		Value is:10</span></span>
+<span class="line"><span>[2, 3]:		Value is:10</span></span>
+<span class="line"><span>[2, 4]:		Value is:10</span></span>
+<span class="line"><span>[2, 5]:		Value is:10</span></span>
+<span class="line"><span>[2, 6]:		Value is:10</span></span>
+<span class="line"><span>[2, 7]:		Value is:10</span></span>
+<span class="line"><span>[3, 0]:		Value is:10</span></span>
+<span class="line"><span>[3, 1]:		Value is:10</span></span>
+<span class="line"><span>[3, 2]:		Value is:10</span></span>
+<span class="line"><span>[3, 3]:		Value is:10</span></span>
+<span class="line"><span>[3, 4]:		Value is:10</span></span>
+<span class="line"><span>[3, 5]:		Value is:10</span></span>
+<span class="line"><span>[3, 6]:		Value is:10</span></span>
+<span class="line"><span>[3, 7]:		Value is:10</span></span>
+<span class="line"><span>[1, 0]:		Value is:10</span></span>
+<span class="line"><span>[1, 1]:		Value is:10</span></span>
+<span class="line"><span>[1, 2]:		Value is:10</span></span>
+<span class="line"><span>[1, 3]:		Value is:10</span></span>
+<span class="line"><span>[1, 4]:		Value is:10</span></span>
+<span class="line"><span>[1, 5]:		Value is:10</span></span>
+<span class="line"><span>[1, 6]:		Value is:10</span></span>
+<span class="line"><span>[1, 7]:		Value is:10</span></span>
+<span class="line"><span>[0, 0]:		Value is:10</span></span>
+<span class="line"><span>[0, 1]:		Value is:10</span></span>
+<span class="line"><span>[0, 2]:		Value is:10</span></span>
+<span class="line"><span>[0, 3]:		Value is:10</span></span>
+<span class="line"><span>[0, 4]:		Value is:10</span></span>
+<span class="line"><span>[0, 5]:		Value is:10</span></span>
+<span class="line"><span>[0, 6]:		Value is:10</span></span>
+<span class="line"><span>[0, 7]:		Value is:10</span></span></code></pre>
+<h2 id="simpleseparatecompilation">simpleSeparateCompilation</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleSeparateCompilation starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>simpleSeparateCompilation completed, returned OK</span></span></code></pre>
+<h2 id="simplestreams">simpleStreams</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ simpleStreams ]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device synchronization method set to = 0 (Automatic Blocking)</span></span>
+<span class="line"><span>Setting reps to 100 to demonstrate steady state</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Device: &lt;NVIDIA GeForce RTX 4070 Ti&gt; canMapHostMemory: Yes</span></span>
+<span class="line"><span>&gt; CUDA Capable: SM 8.9 hardware</span></span>
+<span class="line"><span>&gt; 60 Multiprocessor(s) x 128 (Cores/Multiprocessor) = 7680 (Cores)</span></span>
+<span class="line"><span>&gt; scale_factor = 1.0000</span></span>
+<span class="line"><span>&gt; array_size   = 16777216</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; Using CPU/GPU Device Synchronization method (cudaDeviceScheduleAuto)</span></span>
+<span class="line"><span>&gt; mmap() allocating 64.00 Mbytes (generic page-aligned system memory)</span></span>
+<span class="line"><span>&gt; cudaHostRegister() registering 64.00 Mbytes of generic allocated system memory</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Starting Test</span></span>
+<span class="line"><span>memcopy:	2.55</span></span>
+<span class="line"><span>kernel:		0.31</span></span>
+<span class="line"><span>non-streamed:	2.79</span></span>
+<span class="line"><span>4 streams:	2.64</span></span>
+<span class="line"><span>-------------------------------</span></span></code></pre>
+<h2 id="simplesurfacewrite">simpleSurfaceWrite</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleSurfaceWrite starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA device [NVIDIA GeForce RTX 4070 Ti] has 60 Multi-Processors, SM 8.9</span></span>
+<span class="line"><span>Loaded 'teapot512.pgm', 512 x 512 pixels</span></span>
+<span class="line"><span>Processing time: 0.007000 (ms)</span></span>
+<span class="line"><span>37449.14 Mpixels/sec</span></span>
+<span class="line"><span>Wrote 'output.pgm'</span></span>
+<span class="line"><span>Comparing files</span></span>
+<span class="line"><span>	output:    &lt;output.pgm&gt;</span></span>
+<span class="line"><span>	reference: &lt;../../../../Samples/0_Introduction/simpleSurfaceWrite/data/ref_rotated.pgm&gt;</span></span>
+<span class="line"><span>simpleSurfaceWrite completed, returned OK</span></span></code></pre>
+<h2 id="simpletemplates">simpleTemplates</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; runTest&lt;float,32&gt;</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA device [NVIDIA GeForce RTX 4070 Ti] has 60 Multi-Processors</span></span>
+<span class="line"><span>Processing time: 0.119000 (ms)</span></span>
+<span class="line"><span>Compare OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; runTest&lt;int,64&gt;</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA device [NVIDIA GeForce RTX 4070 Ti] has 60 Multi-Processors</span></span>
+<span class="line"><span>Processing time: 0.043000 (ms)</span></span>
+<span class="line"><span>Compare OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[simpleTemplates] -&gt; Test Results: 0 Failures</span></span></code></pre>
+<h2 id="simpletemplates_nvrtc">simpleTemplates_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; runTest&lt;float,32&gt;</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>Processing time: 0.064000 (ms)</span></span>
+<span class="line"><span>Compare OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; runTest&lt;int,64&gt;</span></span>
+<span class="line"><span>Processing time: 0.050000 (ms)</span></span>
+<span class="line"><span>Compare OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[simpleTemplates_nvrtc] -&gt; Test Results: 0 Failures</span></span></code></pre>
+<h2 id="simpletexture">simpleTexture</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>simpleTexture starting...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Loaded 'teapot512.pgm', 512 x 512 pixels</span></span>
+<span class="line"><span>Processing time: 0.007000 (ms)</span></span>
+<span class="line"><span>37449.14 Mpixels/sec</span></span>
+<span class="line"><span>Wrote '../../../../Samples/0_Introduction/simpleTexture/data/teapot512_out.pgm'</span></span>
+<span class="line"><span>Comparing files</span></span>
+<span class="line"><span>	output:    &lt;../../../../Samples/0_Introduction/simpleTexture/data/teapot512_out.pgm&gt;</span></span>
+<span class="line"><span>	reference: &lt;../../../../Samples/0_Introduction/simpleTexture/data/ref_rotated.pgm&gt;</span></span>
+<span class="line"><span>simpleTexture completed, returned OK</span></span></code></pre>
+<h2 id="simpletexturedrv">simpleTextureDrv</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>&gt; findModulePath found file at &lt;./simpleTexture_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./simpleTexture_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>Loaded 'teapot512.pgm', 512 x 512 pixels</span></span>
+<span class="line"><span>Processing time: 0.007000 (ms)</span></span>
+<span class="line"><span>37449.14 Mpixels/sec</span></span>
+<span class="line"><span>Wrote '../../../../Samples/0_Introduction/simpleTextureDrv/data/teapot512_out.pgm'</span></span>
+<span class="line"><span>Comparing files</span></span>
+<span class="line"><span>	output:    &lt;../../../../Samples/0_Introduction/simpleTextureDrv/data/teapot512_out.pgm&gt;</span></span>
+<span class="line"><span>	reference: &lt;../../../../Samples/0_Introduction/simpleTextureDrv/data/ref_rotated.pgm&gt;</span></span></code></pre>
+<h2 id="simplevoteintrinsics">simpleVoteIntrinsics</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[simpleVoteIntrinsics]</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; GPU device has 60 Multi-Processors, SM 8.9 compute capabilities</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[VOTE Kernel Test 1/3]</span></span>
+<span class="line"><span>	Running &lt;&lt;Vote.Any&gt;&gt; kernel1 ...</span></span>
+<span class="line"><span>	OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[VOTE Kernel Test 2/3]</span></span>
+<span class="line"><span>	Running &lt;&lt;Vote.All&gt;&gt; kernel2 ...</span></span>
+<span class="line"><span>	OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[VOTE Kernel Test 3/3]</span></span>
+<span class="line"><span>	Running &lt;&lt;Vote.Any&gt;&gt; kernel3 ...</span></span>
+<span class="line"><span>	OK</span></span>
+<span class="line"><span>	Shutting down...</span></span></code></pre>
+<h2 id="simplevoteintrinsics_nvrtc">simpleVoteIntrinsics_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>[simpleVoteIntrinsics_nvrtc]</span></span>
+<span class="line"><span>[VOTE Kernel Test 1/3]</span></span>
+<span class="line"><span>	Running &lt;&lt;Vote.Any&gt;&gt; kernel1 ...</span></span>
+<span class="line"><span>	OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[VOTE Kernel Test 2/3]</span></span>
+<span class="line"><span>	Running &lt;&lt;Vote.All&gt;&gt; kernel2 ...</span></span>
+<span class="line"><span>	OK</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[VOTE Kernel Test 3/3]</span></span>
+<span class="line"><span>	Running &lt;&lt;Vote.Any&gt;&gt; kernel3 ...</span></span>
+<span class="line"><span>	OK</span></span>
+<span class="line"><span>	Shutting down...</span></span></code></pre>
+<h2 id="simplezerocopy">simpleZeroCopy</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  Device 0: &lt;             Ada &gt;, Compute SM 8.9 detected</span></span>
+<span class="line"><span>&gt; Using CUDA Host Allocated (cudaHostAlloc)</span></span>
+<span class="line"><span>&gt; vectorAddGPU kernel will add vectors using mapped CPU memory...</span></span>
+<span class="line"><span>&gt; Checking the results from vectorAddGPU() ...</span></span>
+<span class="line"><span>&gt; Releasing CPU memory...</span></span></code></pre>
+<h2 id="sobolqrng">SobolQRNG</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Sobol Quasi-Random Number Generator Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; number of vectors = 100000</span></span>
+<span class="line"><span>&gt; number of dimensions = 100</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Allocating CPU memory...</span></span>
+<span class="line"><span>Allocating GPU memory...</span></span>
+<span class="line"><span>Initializing direction numbers...</span></span>
+<span class="line"><span>Copying direction numbers to device...</span></span>
+<span class="line"><span>Executing QRNG on GPU...</span></span>
+<span class="line"><span>Gsamples/s: 52.9101</span></span>
+<span class="line"><span>Reading results from GPU...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Executing QRNG on CPU...</span></span>
+<span class="line"><span>Gsamples/s: 0.448853</span></span>
+<span class="line"><span>Checking results...</span></span>
+<span class="line"><span>L1-Error: 0</span></span>
+<span class="line"><span>Shutting down...</span></span></code></pre>
+<h2 id="stereodisparity">stereoDisparity</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[stereoDisparity] Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&gt; GPU device has 60 Multi-Processors, SM 8.9 compute capabilities</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Loaded &lt;../../../../Samples/5_Domain_Specific/stereoDisparity/data/stereo.im0.640x533.ppm&gt; as image 0</span></span>
+<span class="line"><span>Loaded &lt;../../../../Samples/5_Domain_Specific/stereoDisparity/data/stereo.im1.640x533.ppm&gt; as image 1</span></span>
+<span class="line"><span>Launching CUDA stereoDisparityKernel()</span></span>
+<span class="line"><span>Input Size  [640x533], Kernel size [17x17], Disparities [-16:0]</span></span>
+<span class="line"><span>GPU processing time : 0.1874 (ms)</span></span>
+<span class="line"><span>Pixel throughput    : 1820.355 Mpixels/sec</span></span>
+<span class="line"><span>GPU Checksum = 4293895789, GPU image: &lt;output_GPU.pgm&gt;</span></span>
+<span class="line"><span>Computing CPU reference...</span></span>
+<span class="line"><span>CPU Checksum = 4293895789, CPU image: &lt;output_CPU.pgm&gt;</span></span></code></pre>
+<h2 id="streampriorities">StreamPriorities</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Starting [./StreamPriorities]...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CUDA stream priority range: LOW: 0 to HIGH: -5</span></span>
+<span class="line"><span>elapsed time of kernels launched to LOW priority stream: 2.885 ms</span></span>
+<span class="line"><span>elapsed time of kernels launched to HI  priority stream: 1.838 ms</span></span></code></pre>
+<h2 id="systemwideatomics">systemWideAtomics</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CANNOT access pageable memory</span></span>
+<span class="line"><span>systemWideAtomics completed, returned OK </span></span></code></pre>
+<h2 id="template">template</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>./template Starting...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Processing time: 0.108000 (ms)</span></span></code></pre>
+<h2 id="tf32tensorcoregemm">tf32TensorCoreGemm</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Initializing...</span></span>
+<span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>M: 8192 (16 x 512)</span></span>
+<span class="line"><span>N: 8192 (16 x 512)</span></span>
+<span class="line"><span>K: 4096 (8 x 512)</span></span>
+<span class="line"><span>Preparing data for GPU...</span></span>
+<span class="line"><span>Required shared memory size: 72 Kb</span></span>
+<span class="line"><span>Computing using high performance kernel = 0 - compute_tf32gemm_async_copy</span></span>
+<span class="line"><span>Time: 80.129021 ms</span></span>
+<span class="line"><span>TFLOPS: 6.86</span></span></code></pre>
+<h2 id="topologyquery">topologyQuery</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU0 &lt;-&gt; CPU:</span></span>
+<span class="line"><span>  * Atomic Supported: no</span></span></code></pre>
+<h2 id="unifiedmemorystreams">UnifiedMemoryStreams</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Executing tasks on host / device</span></span>
+<span class="line"><span>Task [2], thread [0] executing on device (368)</span></span>
+<span class="line"><span>Task [0], thread [2] executing on device (884)</span></span>
+<span class="line"><span>Task [3], thread [1] executing on host (64)</span></span>
+<span class="line"><span>Task [1], thread [3] executing on device (387)</span></span>
+<span class="line"><span>Task [4], thread [1] executing on device (250)</span></span>
+<span class="line"><span>Task [5], thread [0] executing on device (399)</span></span>
+<span class="line"><span>Task [6], thread [2] executing on device (131)</span></span>
+<span class="line"><span>Task [7], thread [3] executing on device (642)</span></span>
+<span class="line"><span>Task [8], thread [1] executing on device (704)</span></span>
+<span class="line"><span>Task [9], thread [0] executing on device (469)</span></span>
+<span class="line"><span>Task [10], thread [0] executing on device (174)</span></span>
+<span class="line"><span>Task [11], thread [1] executing on device (286)</span></span>
+<span class="line"><span>Task [12], thread [1] executing on device (513)</span></span>
+<span class="line"><span>Task [13], thread [0] executing on device (789)</span></span>
+<span class="line"><span>Task [14], thread [0] executing on device (604)</span></span>
+<span class="line"><span>Task [15], thread [1] executing on device (133)</span></span>
+<span class="line"><span>Task [16], thread [0] executing on device (795)</span></span>
+<span class="line"><span>Task [17], thread [3] executing on device (578)</span></span>
+<span class="line"><span>Task [18], thread [2] executing on host (91)</span></span>
+<span class="line"><span>Task [19], thread [1] executing on device (592)</span></span>
+<span class="line"><span>Task [20], thread [1] executing on device (426)</span></span>
+<span class="line"><span>Task [21], thread [1] executing on host (64)</span></span>
+<span class="line"><span>Task [22], thread [1] executing on device (279)</span></span>
+<span class="line"><span>Task [23], thread [0] executing on device (990)</span></span>
+<span class="line"><span>Task [24], thread [1] executing on device (160)</span></span>
+<span class="line"><span>Task [25], thread [0] executing on device (644)</span></span>
+<span class="line"><span>Task [26], thread [0] executing on device (830)</span></span>
+<span class="line"><span>Task [27], thread [0] executing on host (64)</span></span>
+<span class="line"><span>Task [28], thread [2] executing on device (877)</span></span>
+<span class="line"><span>Task [29], thread [2] executing on device (523)</span></span>
+<span class="line"><span>Task [30], thread [0] executing on device (834)</span></span>
+<span class="line"><span>Task [31], thread [0] executing on device (485)</span></span>
+<span class="line"><span>Task [32], thread [2] executing on host (64)</span></span>
+<span class="line"><span>Task [33], thread [2] executing on device (577)</span></span>
+<span class="line"><span>Task [34], thread [2] executing on device (781)</span></span>
+<span class="line"><span>Task [35], thread [2] executing on device (879)</span></span>
+<span class="line"><span>Task [36], thread [2] executing on device (564)</span></span>
+<span class="line"><span>Task [37], thread [2] executing on device (802)</span></span>
+<span class="line"><span>Task [38], thread [2] executing on device (389)</span></span>
+<span class="line"><span>Task [39], thread [2] executing on device (954)</span></span>
+<span class="line"><span>All Done!</span></span></code></pre>
+<h2 id="vectoradd">vectorAdd</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[Vector addition of 50000 elements]</span></span>
+<span class="line"><span>Copy input data from the host memory to the CUDA device</span></span>
+<span class="line"><span>CUDA kernel launch with 196 blocks of 256 threads</span></span>
+<span class="line"><span>Copy output data from the CUDA device to the host memory</span></span>
+<span class="line"><span>Test PASSED</span></span>
+<span class="line"><span>Done</span></span></code></pre>
+<h2 id="vectoradddrv">vectorAddDrv</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Vector Addition (Driver API)</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; findModulePath found file at &lt;./vectorAdd_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./vectorAdd_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>Result = PASS</span></span></code></pre>
+<h2 id="vectoraddmmap">vectorAddMMAP</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Vector Addition (Driver API)</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>Device 0 VIRTUAL ADDRESS MANAGEMENT SUPPORTED = 1.</span></span>
+<span class="line"><span>&gt; findModulePath found file at &lt;./vectorAdd_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>&gt; initCUDA loading module: &lt;./vectorAdd_kernel64.fatbin&gt;</span></span>
+<span class="line"><span>Result = PASS</span></span></code></pre>
+<h2 id="vectoradd_nvrtc">vectorAdd_nvrtc</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; Using CUDA Device [0]: NVIDIA GeForce RTX 4070 Ti</span></span>
+<span class="line"><span>&gt; GPU Device has SM 8.9 compute capability</span></span>
+<span class="line"><span>[Vector addition of 50000 elements]</span></span>
+<span class="line"><span>Copy input data from the host memory to the CUDA device</span></span>
+<span class="line"><span>CUDA kernel launch with 196 blocks of 256 threads</span></span>
+<span class="line"><span>Copy output data from the CUDA device to the host memory</span></span>
+<span class="line"><span>Test PASSED</span></span>
+<span class="line"><span>Done</span></span></code></pre>
+<h2 id="warpaggregatedatomicscg">warpAggregatedAtomicsCG</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>GPU Device 0: "Ada" with compute capability 8.9</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>CPU max matches GPU max</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Warp Aggregated Atomics PASSED </span></span></code></pre>
+</div></article><script type="module">document.addEventListener(`astro:page-load`,()=>{let e=document.querySelector(`[data-progress]`);if(!e)return;let t=()=>{let t=document.documentElement.scrollHeight-innerHeight;e.style.transform=`scaleX(${t>0?Math.min(1,scrollY/t):0})`};addEventListener(`scroll`,t,{passive:!0}),t()});</script></main><script type="module">document.addEventListener(`click`,e=>{let t=document.querySelector(`[data-lang]`),n=document.querySelector(`[data-lang-menu]`),r=document.querySelector(`[data-lang-btn]`);t&&n&&r&&(r.contains(e.target)?(n.hidden=!n.hidden,r.setAttribute(`aria-expanded`,String(!n.hidden))):t.contains(e.target)||(n.hidden=!0,r.setAttribute(`aria-expanded`,`false`)))}),addEventListener(`keydown`,e=>{if(e.key===`Escape`){let e=document.querySelector(`[data-lang-menu]`);e&&(e.hidden=!0)}});</script><script type="module">var e,t=()=>document.querySelector(`[data-route-bar]`);document.addEventListener(`astro:before-preparation`,()=>{clearTimeout(e),e=window.setTimeout(()=>t()?.classList.add(`on`),200)});var n=()=>{clearTimeout(e),t()?.classList.remove(`on`)};document.addEventListener(`astro:after-swap`,n),document.addEventListener(`astro:page-load`,n);</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_2_lang.DXYes8jI.js"></script></body></html>
